@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+@theme {
+  --font-mono: var(--font-mono);
+  --font-barlow: var(--font-barlow);
+  --font-gliker: var(--font-gliker); 
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1.5px black;
+    paint-order: stroke;
+  }
+
+  .drop-shadow-stroke {
+    filter: drop-shadow(0.15rem 0.15rem 0 black);
+  }
+
+  .drop-shadow-stroke-2 {
+    filter: drop-shadow(0.08rem 0.08rem 0 black);
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Default: slower on large screens */
+  .animate-marquee {
+    animation: marquee 10s 0.5s linear infinite;
+  }
+
+  /* Medium and down: faster animation */
+  @media (max-width: 1024px) {
+    .animate-marquee {
+      animation-duration: 8s;
+    }
+  }
+
+  .bullet-before::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #f5b54a;
+    border-radius: 9999px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ededed;
+    --foreground: #0a0a0a;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  cursor: url('/cursor-1.svg'), auto;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #000000 transparent;
+}
+
+.t-shadow {
+  filter: drop-shadow(0.08rem 0.08rem 0 black);
+  stroke: #000000;
+  stroke-width: 2px;
+  transform: translate3d(0, 0, 0);
+  -webkit-text-stroke: 1.5px black;
+  paint-order: stroke;
+}
+
+.bg-rainbow {
+  background-image: linear-gradient(90deg, #F1F5D3, #E5EDE1 20%, #DDDCE1 45%, #F4DDD4 80%, #FEE0B1);
+}
